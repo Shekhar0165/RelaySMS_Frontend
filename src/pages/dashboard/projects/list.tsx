@@ -54,7 +54,7 @@ export function ProjectsListPage() {
         }
 
         try {
-            await createProject.mutateAsync(newProjectName)
+            await createProject.mutateAsync({ name: newProjectName })
             toast({
                 title: 'Project created',
                 description: `"${newProjectName}" has been created`,
@@ -177,8 +177,8 @@ export function ProjectsListPage() {
                                             </Badge>
                                         </TableCell>
                                         <TableCell className="text-muted-foreground">
-                                            {project.rateLimitPerMinute}/min,{' '}
-                                            {project.rateLimitPerDay}/day
+                                            {project.perMinuteSmsLimit}/min,{' '}
+                                            {project.dailySmsLimit}/day
                                         </TableCell>
                                         <TableCell>{project.deviceCount}</TableCell>
                                         <TableCell>

@@ -35,12 +35,36 @@ export function useCreateProject() {
     const queryClient = useQueryClient()
 
     return useMutation({
-        mutationFn: async (name: string) => {
-            const response = await projectsApi.create(name)
+        mutationFn: async (data: { name: string; perMinuteSmsLimit?: number; dailySmsLimit?: number }) => {
+            const response = await projectsApi.create(data)
             return response.data
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['projects'] })
+        },
+    })
+}
+
+/**
+ * Hook for updating a project (including rate limits)
+ */
+export function useUpdateProject() {
+    const queryClient = useQueryClient()
+
+    return useMutation({
+        mutationFn: async ({
+            projectId,
+            data,
+        }: {
+            projectId: string
+            data: { name?: string; perMinuteSmsLimit?: number; dailySmsLimit?: number }
+        }) => {
+            const response = await projectsApi.update(projectId, data)
+            return response.data
+        },
+        onSuccess: (_data, { projectId }) => {
+            queryClient.invalidateQueries({ queryKey: ['projects'] })
+            queryClient.invalidateQueries({ queryKey: ['projects', projectId] })
         },
     })
 }

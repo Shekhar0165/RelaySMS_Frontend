@@ -94,9 +94,10 @@ export interface Project {
     id: string
     name: string
     status: 'active' | 'disabled'
-    rateLimitPerMinute: number
-    rateLimitPerDay: number
-    deviceCount: number
+    perMinuteSmsLimit: number
+    dailySmsLimit: number
+    isDisabled?: boolean
+    deviceCount?: number
     createdAt: string
 }
 
@@ -142,6 +143,7 @@ export interface SmsUsage {
 
 // Auth API
 export const authApi = {
+    // Legacy login
     login: async (email: string, password: string) => {
         console.log('[API] Attempting login...')
         const response = await api.post<{ user: User; accessToken?: string }>('/auth/login', { email, password })
@@ -154,8 +156,9 @@ export const authApi = {
         return response
     },
 
+    // Legacy signup (still works)
     signup: async (name: string, email: string, password: string) => {
-        console.log('[API] Attempting signup...')
+        console.log('[API] Attempting legacy signup...')
         const response = await api.post<{ user: User; accessToken?: string }>('/auth/signup', { name, email, password })
         if (response.data.accessToken) {
             console.log('[API] Signup successful, saving token')
@@ -164,10 +167,66 @@ export const authApi = {
         return response
     },
 
-    logout: async () => {
-        const response = await api.post('/auth/logout')
-        clearToken()
+    // OTP-based signup - Step 1: Send OTP
+    initiateSignup: async (email: string, name: string) => {
+        console.log('[API] Initiating OTP signup...')
+        return api.post<{ message: string }>('/auth/signup/email', { email, name })
+    },
+
+    // OTP-based signup - Step 2: Verify and create account
+    verifyOtpAndSignup: async (email: string, code: string, password: string) => {
+        console.log('[API] Verifying OTP...')
+        const response = await api.post<{ user: User; accessToken?: string }>('/auth/signup/verify-otp', { email, code, password })
+        if (response.data.accessToken) {
+            setToken(response.data.accessToken)
+        }
         return response
+    },
+
+    // Google OAuth
+    googleAuth: async (idToken: string) => {
+        console.log('[API] Google auth...')
+        const response = await api.post<{ user: User; accessToken?: string; isNewUser: boolean }>('/auth/google', { idToken })
+        if (response.data.accessToken) {
+            setToken(response.data.accessToken)
+        }
+        return response
+    },
+
+    // GitHub OAuth
+    githubAuth: async (code: string) => {
+        console.log('[API] GitHub auth...')
+        const response = await api.post<{ user: User; accessToken?: string; isNewUser: boolean }>('/auth/github', { code })
+        if (response.data.accessToken) {
+            setToken(response.data.accessToken)
+        }
+        return response
+    },
+
+    // Get GitHub OAuth URL
+    getGithubAuthUrl: async () => {
+        return api.get<{ url: string; state: string }>('/auth/github/url')
+    },
+
+    // Forgot password - send OTP
+    forgotPassword: async (email: string) => {
+        return api.post<{ message: string }>('/auth/forgot-password', { email })
+    },
+
+    // Reset password with OTP
+    resetPassword: async (email: string, code: string, newPassword: string) => {
+        return api.post<{ message: string }>('/auth/reset-password', { email, code, newPassword })
+    },
+
+    logout: async () => {
+        try {
+            const response = await api.post('/auth/logout')
+            return response
+        } catch (error) {
+            console.warn('[API] Logout endpoint failed, but clearing local token anyway')
+        } finally {
+            clearToken()
+        }
     },
 
     me: () => api.get<User>('/auth/me'),
@@ -179,7 +238,11 @@ export const projectsApi = {
 
     get: (id: string) => api.get<Project>(`/projects/${id}`),
 
-    create: (name: string) => api.post<Project>('/projects', { name }),
+    create: (data: { name: string; perMinuteSmsLimit?: number; dailySmsLimit?: number }) =>
+        api.post<Project>('/projects', data),
+
+    update: (id: string, data: { name?: string; perMinuteSmsLimit?: number; dailySmsLimit?: number }) =>
+        api.patch<Project>(`/projects/${id}`, data),
 
     disable: (id: string) => api.post<Project>(`/projects/${id}/disable`),
 

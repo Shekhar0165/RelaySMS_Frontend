@@ -1,5 +1,6 @@
 import { LoginPage } from '@/pages/auth/login'
 import { SignupPage } from '@/pages/auth/signup'
+import { ForgotPasswordPage } from '@/pages/auth/forgot-password'
 
 export const authRoutes = [
     {
@@ -9,5 +10,9 @@ export const authRoutes = [
     {
         path: '/signup',
         element: <SignupPage />,
+    },
+    {
+        path: '/forgot-password',
+        element: <ForgotPasswordPage />,
     },
 ]

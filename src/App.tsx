@@ -1,10 +1,11 @@
-import { createBrowserRouter, RouterProvider, Navigate, Outlet } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClient } from '@/lib/query-client'
 import { AuthProvider } from '@/hooks/use-auth'
 import { Toaster } from '@/components/ui/toaster'
 import { authRoutes } from '@/routes/auth.routes'
 import { dashboardRoutes } from '@/routes/dashboard.routes'
+import { landingRoutes } from '@/routes/landing.routes'
 
 // Root layout that wraps all routes with providers
 function RootLayout() {
@@ -23,10 +24,7 @@ const router = createBrowserRouter([
   {
     element: <RootLayout />,
     children: [
-      {
-        path: '/',
-        element: <Navigate to="/dashboard" replace />,
-      },
+      ...landingRoutes,
       ...authRoutes,
       ...dashboardRoutes,
     ],

@@ -28,14 +28,14 @@ function CodeBlock({ code, language = 'bash' }: { code: string; language?: strin
     }
 
     return (
-        <div className="relative">
-            <pre className="overflow-x-auto rounded-lg bg-[#1e1e1e] p-4 text-sm text-gray-100">
+        <div className="relative group">
+            <pre className="code-block overflow-x-auto p-4 text-sm">
                 <code>{code}</code>
             </pre>
             <Button
                 variant="ghost"
                 size="icon"
-                className="absolute right-2 top-2 h-8 w-8 text-gray-400 hover:text-white"
+                className="absolute right-2 top-2 h-8 w-8 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity hover:text-foreground"
                 onClick={handleCopy}
             >
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -62,15 +62,15 @@ export function DocsPage() {
                 </div>
 
                 {/* Warning Banner */}
-                <div className="mb-8 flex items-start gap-3 rounded-lg border border-warning/50 bg-warning/10 p-4">
+                <div className="mb-8 flex items-start gap-3 rounded-xl border border-warning/30 bg-warning/10 p-5">
                     <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning-foreground" />
                     <div>
-                        <p className="font-medium text-warning-foreground">
+                        <p className="font-semibold text-warning-foreground">
                             Development and Testing Only
                         </p>
-                        <p className="mt-1 text-sm text-muted-foreground">
+                        <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
                             This tool is designed for development and testing purposes only.
-                            It is not intended as a production SMS gateway. Do not use for
+                            It is not intended as a production SMS gateway. <strong className="text-foreground">Rate limit: 10 SMS per minute.</strong> Do not use for
                             marketing, bulk messaging, or any commercial SMS delivery.
                         </p>
                     </div>

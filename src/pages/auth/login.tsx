@@ -53,11 +53,19 @@ export function LoginPage() {
 
     const from = location.state?.from?.pathname || '/dashboard'
 
-    // Handle GitHub OAuth callback
+    // Handle OAuth callbacks
     useEffect(() => {
         const code = searchParams.get('code')
+        if (!code) return
 
-        if (code && !isGithubLoading) {
+        const provider = sessionStorage.getItem('oauth_provider')
+
+        if (provider === 'google' && !isGoogleLoading) {
+            handleGoogleCallback(code)
+        } else if (provider === 'github' && !isGithubLoading) {
+            handleGithubCallback(code)
+        } else if (code && !isGithubLoading && !isGoogleLoading) {
+            // Fallback for when provider isn't in session
             handleGithubCallback(code)
         }
     }, [searchParams])
@@ -84,22 +92,31 @@ export function LoginPage() {
     const handleGoogleLogin = async () => {
         setIsGoogleLoading(true)
         try {
-            // Load Google Sign-In script if not loaded
-            if (!(window as any).google) {
-                toast({
-                    title: 'Google Sign-In',
-                    description: 'Please configure Google OAuth credentials',
-                    variant: 'destructive',
-                })
-                return
-            }
-
-            // Trigger Google Sign-In popup
-            // This requires setting up Google Sign-In in the HTML head
+            const response = await authApi.getGoogleAuthUrl()
+            // Store provider to handle callback correctly
+            sessionStorage.setItem('oauth_provider', 'google')
+            // Redirect to Google
+            window.location.href = response.data.url
+        } catch (error) {
             toast({
-                title: 'Coming soon',
-                description: 'Google Sign-In will be available shortly',
+                title: 'Google login failed',
+                description: error instanceof Error ? error.message : 'Please try again',
+                variant: 'destructive',
             })
+            setIsGoogleLoading(false)
+        }
+    }
+
+    const handleGoogleCallback = async (code: string) => {
+        setIsGoogleLoading(true)
+        try {
+            await authApi.googleAuth({ code })
+            toast({
+                title: 'Welcome!',
+                description: 'Successfully logged in with Google',
+            })
+            sessionStorage.removeItem('oauth_provider')
+            navigate(from, { replace: true })
         } catch (error) {
             toast({
                 title: 'Google login failed',
@@ -115,6 +132,8 @@ export function LoginPage() {
         setIsGithubLoading(true)
         try {
             const response = await authApi.getGithubAuthUrl()
+            // Store provider to handle callback correctly
+            sessionStorage.setItem('oauth_provider', 'github')
             // Store state for CSRF protection
             sessionStorage.setItem('github_oauth_state', response.data.state)
             // Redirect to GitHub
@@ -137,6 +156,7 @@ export function LoginPage() {
                 title: 'Welcome!',
                 description: 'Successfully logged in with GitHub',
             })
+            sessionStorage.removeItem('oauth_provider')
             navigate(from, { replace: true })
         } catch (error) {
             toast({

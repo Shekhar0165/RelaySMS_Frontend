@@ -184,13 +184,18 @@ export const authApi = {
     },
 
     // Google OAuth
-    googleAuth: async (idToken: string) => {
+    googleAuth: async (params: { idToken?: string; code?: string }) => {
         console.log('[API] Google auth...')
-        const response = await api.post<{ user: User; accessToken?: string; isNewUser: boolean }>('/auth/google', { idToken })
+        const response = await api.post<{ user: User; accessToken?: string; isNewUser: boolean }>('/auth/google', params)
         if (response.data.accessToken) {
             setToken(response.data.accessToken)
         }
         return response
+    },
+
+    // Get Google OAuth URL
+    getGoogleAuthUrl: async () => {
+        return api.get<{ url: string; state: string }>('/auth/google/url')
     },
 
     // GitHub OAuth

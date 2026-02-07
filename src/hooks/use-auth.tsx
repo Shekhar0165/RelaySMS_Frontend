@@ -1,6 +1,8 @@
 import * as React from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useSearchParams, useNavigate } from 'react-router-dom'
 import { authApi, type User } from '@/lib/api'
+import { useToast } from './use-toast'
 
 interface AuthContextType {
     user: User | null
@@ -17,6 +19,9 @@ const AuthContext = React.createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
     const queryClient = useQueryClient()
+    const [searchParams, setSearchParams] = useSearchParams()
+    const navigate = useNavigate()
+    const { toast } = useToast()
 
     // Auth state derived from GET /auth/me (source of truth)
     const {
@@ -32,6 +37,61 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         retry: false,
         staleTime: 5 * 60 * 1000, // 5 minutes
     })
+
+    // Global OAuth Callback Handler
+    React.useEffect(() => {
+        const code = searchParams.get('code')
+        const state = searchParams.get('state')
+
+        if (code) {
+            handleOAuthCallback(code, state)
+        }
+    }, [searchParams])
+
+    const handleOAuthCallback = async (code: string, _state: string | null) => {
+        const provider = sessionStorage.getItem('oauth_provider')
+
+        console.log(`[Auth] Handling OAuth callback for provider: ${provider}`)
+
+        try {
+            if (provider === 'google') {
+                await googleAuthMutation.mutateAsync(code)
+                toast({ title: 'Welcome!', description: 'Successfully logged in with Google' })
+            } else if (provider === 'github') {
+                // Optional: verify state if you want
+                await githubAuthMutation.mutateAsync(code)
+                toast({ title: 'Welcome!', description: 'Successfully logged in with GitHub' })
+            } else {
+                // Fallback: try GitHub if provider is unknown
+                await githubAuthMutation.mutateAsync(code)
+            }
+
+            // Cleanup
+            sessionStorage.removeItem('oauth_provider')
+            sessionStorage.removeItem('github_oauth_state')
+
+            // Clear search params
+            const newParams = new URLSearchParams(searchParams)
+            newParams.delete('code')
+            newParams.delete('state')
+            setSearchParams(newParams, { replace: true })
+
+            // Redirect to dashboard
+            navigate('/dashboard', { replace: true })
+        } catch (error) {
+            console.error('[Auth] OAuth callback failed:', error)
+            toast({
+                title: 'Authentication failed',
+                description: error instanceof Error ? error.message : 'Please try again',
+                variant: 'destructive',
+            })
+            // Clear params anyway to stop retry loops
+            const newParams = new URLSearchParams(searchParams)
+            newParams.delete('code')
+            newParams.delete('state')
+            setSearchParams(newParams, { replace: true })
+        }
+    }
 
     const loginMutation = useMutation({
         mutationFn: async ({

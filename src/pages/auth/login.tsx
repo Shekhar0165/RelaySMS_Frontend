@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '@/hooks/use-auth'
 import { useToast } from '@/hooks/use-toast'
 import { authApi } from '@/lib/api'
@@ -45,30 +45,12 @@ export function LoginPage() {
     const [isLoading, setIsLoading] = useState(false)
     const [isGoogleLoading, setIsGoogleLoading] = useState(false)
     const [isGithubLoading, setIsGithubLoading] = useState(false)
-    const { login, googleAuth, githubAuth } = useAuth()
+    const { login } = useAuth()
     const { toast } = useToast()
     const navigate = useNavigate()
     const location = useLocation()
-    const [searchParams] = useSearchParams()
 
     const from = location.state?.from?.pathname || '/dashboard'
-
-    // Handle OAuth callbacks
-    useEffect(() => {
-        const code = searchParams.get('code')
-        if (!code) return
-
-        const provider = sessionStorage.getItem('oauth_provider')
-
-        if (provider === 'google' && !isGoogleLoading) {
-            handleGoogleCallback(code)
-        } else if (provider === 'github' && !isGithubLoading) {
-            handleGithubCallback(code)
-        } else if (code && !isGithubLoading && !isGoogleLoading) {
-            // Fallback for when provider isn't in session
-            handleGithubCallback(code)
-        }
-    }, [searchParams])
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -107,27 +89,6 @@ export function LoginPage() {
         }
     }
 
-    const handleGoogleCallback = async (code: string) => {
-        setIsGoogleLoading(true)
-        try {
-            await googleAuth(code)
-            toast({
-                title: 'Welcome!',
-                description: 'Successfully logged in with Google',
-            })
-            sessionStorage.removeItem('oauth_provider')
-            navigate(from, { replace: true })
-        } catch (error) {
-            toast({
-                title: 'Google login failed',
-                description: error instanceof Error ? error.message : 'Please try again',
-                variant: 'destructive',
-            })
-        } finally {
-            setIsGoogleLoading(false)
-        }
-    }
-
     const handleGithubLogin = async () => {
         setIsGithubLoading(true)
         try {
@@ -144,27 +105,6 @@ export function LoginPage() {
                 description: error instanceof Error ? error.message : 'Please try again',
                 variant: 'destructive',
             })
-            setIsGithubLoading(false)
-        }
-    }
-
-    const handleGithubCallback = async (code: string) => {
-        setIsGithubLoading(true)
-        try {
-            await githubAuth(code)
-            toast({
-                title: 'Welcome!',
-                description: 'Successfully logged in with GitHub',
-            })
-            sessionStorage.removeItem('oauth_provider')
-            navigate(from, { replace: true })
-        } catch (error) {
-            toast({
-                title: 'GitHub login failed',
-                description: error instanceof Error ? error.message : 'Please try again',
-                variant: 'destructive',
-            })
-        } finally {
             setIsGithubLoading(false)
         }
     }

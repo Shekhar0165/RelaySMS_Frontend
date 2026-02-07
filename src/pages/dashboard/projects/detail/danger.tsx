@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { useProject, useDisableProject, useEnableProject } from '@/hooks/use-projects'
 import { useToast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
@@ -30,7 +30,6 @@ export function DangerPage() {
     const disableProject = useDisableProject()
     const enableProject = useEnableProject()
     const { toast } = useToast()
-    const navigate = useNavigate()
 
     const handleDisableProject = async () => {
         try {

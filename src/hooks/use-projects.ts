@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { projectsApi, apiKeysApi, type Project, type ApiKey } from '@/lib/api'
+import { projectsApi, apiKeysApi } from '@/lib/api'
 
 /**
  * Hook for fetching all projects
@@ -147,7 +147,6 @@ export function useRotateApiKey() {
     return useMutation({
         mutationFn: async ({
             keyId,
-            projectId,
         }: {
             keyId: string
             projectId: string
@@ -172,7 +171,6 @@ export function useRevokeApiKey() {
     return useMutation({
         mutationFn: async ({
             keyId,
-            projectId,
         }: {
             keyId: string
             projectId: string

@@ -26,7 +26,6 @@ export function useDisableDevice() {
     return useMutation({
         mutationFn: async ({
             deviceId,
-            projectId,
         }: {
             deviceId: string
             projectId: string

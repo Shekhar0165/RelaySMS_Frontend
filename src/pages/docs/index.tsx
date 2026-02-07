@@ -16,7 +16,7 @@ const sections = [
     { id: 'android-agent', name: 'Android Agent', icon: Smartphone },
 ]
 
-function CodeBlock({ code, language = 'bash' }: { code: string; language?: string }) {
+function CodeBlock({ code }: { code: string; language?: string }) {
     const [copied, setCopied] = useState(false)
 
     const handleCopy = async () => {

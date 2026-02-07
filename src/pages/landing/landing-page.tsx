@@ -255,7 +255,7 @@ export function LandingPage() {
                                         className="bg-white text-slate-900 hover:bg-slate-100 shadow-xl px-8"
                                         asChild
                                     >
-                                        <a href="/relaySms.apk" download="relaySms.apk">
+                                        <a href="/RelaySmsAgent.apk" download="RelaySmsAgent.apk">
                                             <Download className="mr-2 h-5 w-5" />
                                             Download APK
                                         </a>

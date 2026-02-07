@@ -164,7 +164,7 @@ export function LandingPage() {
                                     </div>
                                     <pre className="p-6 text-sm overflow-x-auto font-mono">
                                         <code className="text-muted-foreground">
-                                            <span className="text-violet-400">$</span> <span className="text-emerald-400">curl</span> -X POST https://api.smsrelay.dev/v1/sms \{'\n'}
+                                            <span className="text-violet-400">$</span> <span className="text-emerald-400">curl</span> -X POST https://api.relaysms.cloud/api/v1/sms \{'\n'}
                                             {'    '}-H <span className="text-amber-400">"Authorization: Bearer $API_KEY"</span> \{'\n'}
                                             {'    '}-H <span className="text-amber-400">"Content-Type: application/json"</span> \{'\n'}
                                             {'    '}-d <span className="text-sky-400">'{`{"to": "+1234567890", "message": "Hello from SMS Relay!"}`}'</span>{'\n'}
@@ -253,9 +253,12 @@ export function LandingPage() {
                                     <Button
                                         size="lg"
                                         className="bg-white text-slate-900 hover:bg-slate-100 shadow-xl px-8"
+                                        asChild
                                     >
-                                        <Download className="mr-2 h-5 w-5" />
-                                        Download APK
+                                        <a href="/relaySms.apk" download="relaySms.apk">
+                                            <Download className="mr-2 h-5 w-5" />
+                                            Download APK
+                                        </a>
                                     </Button>
                                 </div>
 
@@ -264,7 +267,7 @@ export function LandingPage() {
                                     <Smartphone className="h-4 w-4" />
                                     <span>Android 8.0+</span>
                                     <span className="h-1 w-1 rounded-full bg-slate-500" />
-                                    <span>~5MB</span>
+                                    <span>~30MB</span>
                                     <span className="h-1 w-1 rounded-full bg-slate-500" />
                                     <span>No Ads</span>
                                 </div>

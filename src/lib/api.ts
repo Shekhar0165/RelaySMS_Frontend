@@ -31,7 +31,7 @@ export function clearToken(): void {
  * Uses both cookies and Authorization header for auth
  */
 export const api = axios.create({
-    baseURL: '/api/v1',
+    baseURL: import.meta.env.VITE_API_BASE_URL || '/api/v1',
     withCredentials: true,
     headers: {
         'Content-Type': 'application/json',

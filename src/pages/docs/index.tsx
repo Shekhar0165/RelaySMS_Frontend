@@ -85,9 +85,9 @@ export function DocsPage() {
                         <div className="flex items-center justify-between rounded-md bg-muted p-3">
                             <div>
                                 <span className="text-sm text-muted-foreground">Base URL</span>
-                                <p className="font-mono text-sm">http://localhost:3000/api/v1</p>
+                                <p className="font-mono text-sm">https://api.relaysms.cloud/api/v1</p>
                             </div>
-                            <CopyButton text="http://localhost:3000/api/v1" />
+                            <CopyButton text="https://api.relaysms.cloud/api/v1" />
                         </div>
                         <div className="flex items-center justify-between rounded-md bg-muted p-3">
                             <div>
@@ -200,7 +200,7 @@ export function DocsPage() {
                                         Use the API or the dashboard's "Send SMS" page to send a test message.
                                     </p>
                                     <CodeBlock
-                                        code={`curl -X POST http://localhost:3000/api/v1/sms/send \\
+                                        code={`curl -X POST https://api.relaysms.cloud/api/v1/sms/send \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -280,7 +280,7 @@ export function DocsPage() {
                             <div className="mt-6">
                                 <h3 className="font-medium">Example</h3>
                                 <CodeBlock
-                                    code={`curl -X POST http://localhost:3000/api/v1/sms/send \\
+                                    code={`curl -X POST https://api.relaysms.cloud/api/v1/sms/send \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{

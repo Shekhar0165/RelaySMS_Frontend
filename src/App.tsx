@@ -6,6 +6,7 @@ import { Toaster } from '@/components/ui/toaster'
 import { authRoutes } from '@/routes/auth.routes'
 import { dashboardRoutes } from '@/routes/dashboard.routes'
 import { landingRoutes } from '@/routes/landing.routes'
+import { NotFound } from '@/pages/error/not-found'
 
 // Root layout that wraps all routes with providers
 function RootLayout() {
@@ -27,6 +28,10 @@ const router = createBrowserRouter([
       ...landingRoutes,
       ...authRoutes,
       ...dashboardRoutes,
+      {
+        path: '*',
+        element: <NotFound />,
+      },
     ],
   },
 ])

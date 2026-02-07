@@ -57,8 +57,8 @@ export function ApiKeysPage() {
     const handleCreateKey = async () => {
         try {
             const result = await createApiKey.mutateAsync(projectId!)
-            if (result.key) {
-                setNewKey(result.key)
+            if (result.token) {
+                setNewKey(result.token)
                 setNewKeyDialogOpen(true)
             }
             toast({
@@ -77,8 +77,8 @@ export function ApiKeysPage() {
     const handleRotateKey = async (keyId: string) => {
         try {
             const result = await rotateApiKey.mutateAsync({ keyId, projectId: projectId! })
-            if (result.key) {
-                setNewKey(result.key)
+            if (result.token) {
+                setNewKey(result.token)
                 setNewKeyDialogOpen(true)
             }
             toast({
@@ -212,18 +212,6 @@ export function ApiKeysPage() {
                                                             : `${key.keyPrefix.substring(0, 7)}...${'•'.repeat(24)}`)
                                                         : '••••••••••••'}
                                                 </code>
-                                                <Button
-                                                    variant="ghost"
-                                                    size="icon"
-                                                    className="h-8 w-8"
-                                                    onClick={() => handleCopyKey(key.keyPrefix || '', key.id)}
-                                                >
-                                                    {copiedId === key.id ? (
-                                                        <Check className="h-3 w-3 text-success" />
-                                                    ) : (
-                                                        <Copy className="h-3 w-3" />
-                                                    )}
-                                                </Button>
                                             </div>
                                         </TableCell>
                                         <TableCell>
@@ -233,7 +221,11 @@ export function ApiKeysPage() {
                                                 {key.isActive ? 'active' : 'revoked'}
                                             </Badge>
                                             {key.graceExpiresAt && new Date(key.graceExpiresAt) > new Date() && (
-                                                <Badge variant="warning" className="ml-2">
+                                                <Badge
+                                                    variant="warning"
+                                                    className="ml-2 cursor-help"
+                                                    title="During these 15 minutes, both the old key and the new key will work"
+                                                >
                                                     grace period
                                                 </Badge>
                                             )}

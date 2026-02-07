@@ -103,7 +103,7 @@ export interface Project {
 
 export interface ApiKey {
     id: string
-    key?: string // Only present on creation
+    token?: string // Only present on creation
     keyPrefix: string
     createdAt: string
     lastUsedAt?: string

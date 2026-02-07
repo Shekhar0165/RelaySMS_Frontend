@@ -45,7 +45,7 @@ export function LoginPage() {
     const [isLoading, setIsLoading] = useState(false)
     const [isGoogleLoading, setIsGoogleLoading] = useState(false)
     const [isGithubLoading, setIsGithubLoading] = useState(false)
-    const { login } = useAuth()
+    const { login, googleAuth, githubAuth } = useAuth()
     const { toast } = useToast()
     const navigate = useNavigate()
     const location = useLocation()
@@ -110,7 +110,7 @@ export function LoginPage() {
     const handleGoogleCallback = async (code: string) => {
         setIsGoogleLoading(true)
         try {
-            await authApi.googleAuth({ code })
+            await googleAuth(code)
             toast({
                 title: 'Welcome!',
                 description: 'Successfully logged in with Google',
@@ -151,7 +151,7 @@ export function LoginPage() {
     const handleGithubCallback = async (code: string) => {
         setIsGithubLoading(true)
         try {
-            await authApi.githubAuth(code)
+            await githubAuth(code)
             toast({
                 title: 'Welcome!',
                 description: 'Successfully logged in with GitHub',

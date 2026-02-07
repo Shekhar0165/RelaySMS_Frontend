@@ -8,6 +8,8 @@ interface AuthContextType {
     isAuthenticated: boolean
     login: (email: string, password: string) => Promise<void>
     signup: (name: string, email: string, password: string) => Promise<void>
+    googleAuth: (code: string) => Promise<void>
+    githubAuth: (code: string) => Promise<void>
     logout: () => Promise<void>
 }
 
@@ -60,6 +62,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             const response = await authApi.signup(name, email, password)
             return response.data.user
         },
+        onSuccess: (user) => {
+            queryClient.setQueryData(['auth', 'me'], user)
+        },
+    })
+
+    const googleAuthMutation = useMutation({
+        mutationFn: async (code: string) => {
+            const response = await authApi.googleAuth({ code })
+            return response.data.user
+        },
+        onSuccess: (user) => {
+            queryClient.setQueryData(['auth', 'me'], user)
+        },
+    })
+
+    const githubAuthMutation = useMutation({
+        mutationFn: async (code: string) => {
+            const response = await authApi.githubAuth(code)
+            return response.data.user
+        },
+        onSuccess: (user) => {
+            queryClient.setQueryData(['auth', 'me'], user)
+        },
     })
 
     const logoutMutation = useMutation({
@@ -80,6 +105,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         await signupMutation.mutateAsync({ name, email, password })
     }
 
+    const googleAuth = async (code: string) => {
+        await googleAuthMutation.mutateAsync(code)
+    }
+
+    const githubAuth = async (code: string) => {
+        await githubAuthMutation.mutateAsync(code)
+    }
+
     const logout = async () => {
         await logoutMutation.mutateAsync()
     }
@@ -90,6 +123,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAuthenticated: !isError && !!user,
         login,
         signup,
+        googleAuth,
+        githubAuth,
         logout,
     }
 

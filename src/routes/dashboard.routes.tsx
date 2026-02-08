@@ -10,7 +10,6 @@ import { LimitsPage } from '@/pages/dashboard/projects/detail/limits'
 import { DangerPage } from '@/pages/dashboard/projects/detail/danger'
 import { SendSmsPage } from '@/pages/dashboard/sms/send'
 import { SmsLogsPage } from '@/pages/dashboard/sms/logs'
-import { DocsPage } from '@/pages/docs'
 
 export const dashboardRoutes = [
     {
@@ -62,20 +61,6 @@ export const dashboardRoutes = [
             {
                 path: 'sms/logs',
                 element: <SmsLogsPage />,
-            },
-        ],
-    },
-    {
-        path: '/docs',
-        element: (
-            <ProtectedRoute>
-                <DashboardLayout />
-            </ProtectedRoute>
-        ),
-        children: [
-            {
-                index: true,
-                element: <DocsPage />,
             },
         ],
     },

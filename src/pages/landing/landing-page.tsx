@@ -91,16 +91,16 @@ export function LandingPage() {
 
                         {/* Main heading with animated gradient */}
                         <h1 className="text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
-                            <span className="block">SMS Testing</span>
+                            <span className="block">Free SMS Gateway</span>
                             <span className="block mt-2 bg-gradient-to-r from-accent via-emerald-500 to-teal-400 bg-clip-text text-transparent">
-                                Reimagined
+                                For Developers
                             </span>
                         </h1>
 
                         {/* Subtitle */}
                         <p className="mx-auto mt-8 max-w-2xl text-lg text-muted-foreground leading-relaxed sm:text-xl">
-                            The modern developer toolkit for SMS testing. Connect your Android device,
-                            integrate with our REST API, and start sending test messages in under 5 minutes.
+                            The ultimate Twilio alternative for development. Send free SMS from code using your
+                            Android device. Integrate with our REST API and start testing in under 5 minutes.
                         </p>
 
                         {/* Stats row */}
@@ -220,6 +220,46 @@ export function LandingPage() {
                                 </CardContent>
                             </Card>
                         ))}
+                    </div>
+
+                    {/* Comparison Section - Twilio Alternative */}
+                    <div className="mx-auto mt-24 max-w-4xl rounded-3xl border border-border/50 bg-surface/50 p-8 backdrop-blur-sm">
+                        <h3 className="text-2xl font-bold text-center mb-8">The Best Twilio Alternative for Devs</h3>
+                        <div className="grid gap-8 sm:grid-cols-2">
+                            <div className="space-y-4">
+                                <h4 className="font-semibold text-lg flex items-center gap-2">
+                                    <Zap className="h-5 w-5 text-accent" />
+                                    Why switch to RelaySMS?
+                                </h4>
+                                <ul className="space-y-3 text-muted-foreground">
+                                    <li className="flex gap-2">
+                                        <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+                                        <span>100% Free for development testing</span>
+                                    </li>
+                                    <li className="flex gap-2">
+                                        <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+                                        <span>No expensive per-message costs</span>
+                                    </li>
+                                    <li className="flex gap-2">
+                                        <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+                                        <span>Use your own local phone number</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div className="space-y-4">
+                                <h4 className="font-semibold text-lg flex items-center gap-2">
+                                    <Code2 className="h-5 w-5 text-accent" />
+                                    How to send free SMS from code?
+                                </h4>
+                                <p className="text-muted-foreground text-sm">
+                                    Simply install our Android agent, get your API key, and make a standard REST call.
+                                    It's as easy as Twilio but without the wallet-draining fees.
+                                </p>
+                                <Button variant="link" asChild className="p-0 h-auto text-accent">
+                                    <Link to="/docs">Read Integration Guide <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                                </Button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
